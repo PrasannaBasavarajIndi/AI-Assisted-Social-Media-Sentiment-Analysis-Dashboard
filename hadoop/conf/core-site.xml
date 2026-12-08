@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  core-site.xml: Core Hadoop configuration for pseudo-distributed HDFS.
+  Sets the default filesystem URI (fs.defaultFS) to local NameNode on port 9000.
+-->
+<configuration>
+    <property>
+        <name>fs.defaultFS</name>
+        <value>hdfs://localhost:9000</value>
+        <description>Default HDFS filesystem URI for single-node NameNode.</description>
+    </property>
+    <property>
+        <name>hadoop.tmp.dir</name>
+        <value>/var/lib/hadoop/tmp</value>
+        <description>Persistent Hadoop temporary base directory (avoids /tmp wipe on reboot).</description>
+    </property>
+</configuration>

@@ -1,0 +1,376 @@
+=== [1/8] Starting Hadoop HDFS services ===
+Starting Hadoop HDFS daemons...
+Starting namenodes on [localhost]
+Starting datanodes
+Starting secondary namenodes [PrasannaIndi]
+Running JVM processes (jps):
+948 DataNode
+1177 SecondaryNameNode
+1323 Jps
+764 NameNode
+Safe mode is OFF
+
+=== [2/8] Running HDFS operations & upload/retrieval checksum checks ===
+=== 0. Verify Hadoop daemons and HDFS health ===
+1408 Jps
+948 DataNode
+1177 SecondaryNameNode
+764 NameNode
+Configured Capacity: 1081101176832 (1006.85 GB)
+Present Capacity: 1018208618337 (948.28 GB)
+DFS Remaining: 1018196934656 (948.27 GB)
+DFS Used: 11683681 (11.14 MB)
+DFS Used%: 0.00%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (1):
+
+Name: 127.0.0.1:9866 (localhost)
+Hostname: PrasannaIndi.localdomain
+Decommission Status : Normal
+
+=== 1. Create HDFS directory structure ===
+Found 1 items
+drwxr-xr-x   - prasanna supergroup          0 2026-12-08 06:50 /social_media_sentiment
+Found 3 items
+drwxr-xr-x   - prasanna supergroup          0 2026-12-08 07:32 /social_media_sentiment/output
+drwxr-xr-x   - prasanna supergroup          0 2026-12-08 07:32 /social_media_sentiment/processed
+drwxr-xr-x   - prasanna supergroup          0 2026-12-08 07:32 /social_media_sentiment/raw
+
+=== 2. Upload Tweets.csv to HDFS raw directory ===
+
+=== 3. List HDFS files & check file sizes ===
+Found 1 items
+-rw-r--r--   1 prasanna supergroup      3.3 M 2026-12-08 07:34 /social_media_sentiment/raw/Tweets.csv
+3.3 M  3.3 M  /social_media_sentiment/raw/Tweets.csv
+Tweets.csv | size=3421431 bytes | replication=1 | blocksize=134217728
+
+=== 4. Read a sample of the stored dataset directly from HDFS ===
+tweet_id,airline_sentiment,airline_sentiment_confidence,negativereason,negativereason_confidence,airline,airline_sentiment_gold,name,negativereason_gold,retweet_count,text,tweet_coord,tweet_created,tweet_location,user_timezone
+570306133677760513,neutral,1.0,,,Virgin America,,cairdin,,0,@VirginAmerica What @dhepburn said.,,2015-02-24 11:35:52 -0800,,Eastern Time (US & Canada)
+570301130888122368,positive,0.3486,,0.0,Virgin America,,jnardino,,0,@VirginAmerica plus you've added commercials to the experience... tacky.,,2015-02-24 11:15:59 -0800,,Pacific Time (US & Canada)
+570301083672813571,neutral,0.6837,,,Virgin America,,yvonnalynn,,0,@VirginAmerica I didn't today... Must mean I need to take another trip!,,2015-02-24 11:15:48 -0800,Lets Play,Central Time (US & Canada)
+570301031407624196,negative,1.0,Bad Flight,0.7033,Virgin America,,jnardino,,0,"@VirginAmerica it's really aggressive to blast obnoxious ""entertainment"" in your guests' faces &amp; they have little recourse",,2015-02-24 11:15:36 -0800,,Pacific Tim
+
+=== 5. Copy file inside HDFS (raw -> processed) ===
+Found 2 items
+-rw-r--r--   1 prasanna supergroup      3.3 M 2026-12-08 07:34 /social_media_sentiment/processed/Tweets_copy.csv
+drwxr-xr-x   - prasanna supergroup          0 2026-12-08 07:32 /social_media_sentiment/processed/cleaned_tweets.parquet
+
+=== 6. Download (retrieve) file from HDFS back to local disk ===
+
+=== 7. Validate original vs HDFS vs retrieved file sizes & checksums ===
+Original local bytes  : 3421431
+HDFS stored bytes     : 3421431
+Retrieved local bytes : 3421431
+Original SHA-256      : ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e
+Retrieved SHA-256     : ea94b23f41892b290dec3330bb8cf9cb6b8bc669eaae5f3a84c40f7b0de8f15e
+SUCCESS: All HDFS operations and integrity validations passed!
+
+=== [3-6/8] Running PySpark HDFS read, cleaning, 5+ analytics & HDFS/local saves ===
+your 131072x1 screen size is bogus. expect trouble
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/08 07:34:28 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 35:>                                                         (0 + 4) / 4][Stage 35:===========================================>              (3 + 1) / 4]                                                                                ========================================================================
+PHASE 3: APACHE SPARK & PYSPARK DATA PROCESSING (CONNECTED TO HDFS)
+========================================================================
+SparkSession active | version=3.5.3 | defaultFS=hdfs://localhost:9000
+
+--- Task 1: Reading Tweets.csv directly from HDFS: hdfs://localhost:9000/social_media_sentiment/raw/Tweets.csv ---
+root
+ |-- tweet_id: long (nullable = true)
+ |-- airline_sentiment: string (nullable = true)
+ |-- airline_sentiment_confidence: double (nullable = true)
+ |-- negativereason: string (nullable = true)
+ |-- negativereason_confidence: double (nullable = true)
+ |-- airline: string (nullable = true)
+ |-- airline_sentiment_gold: string (nullable = true)
+ |-- name: string (nullable = true)
+ |-- negativereason_gold: string (nullable = true)
+ |-- retweet_count: long (nullable = true)
+ |-- text: string (nullable = true)
+ |-- tweet_coord: string (nullable = true)
+ |-- tweet_created: string (nullable = true)
+ |-- tweet_location: string (nullable = true)
+ |-- user_timezone: string (nullable = true)
+
+Sample raw records (first 5 rows):
++------------------+--------------+-----------------+-------------------------+-----------------------------------------------------------------+
+|          tweet_id|       airline|airline_sentiment|            tweet_created|                                                             text|
++------------------+--------------+-----------------+-------------------------+-----------------------------------------------------------------+
+|570306133677760513|Virgin America|          neutral|2015-02-24 11:35:52 -0800|                              @VirginAmerica What @dhepburn said.|
+|570301130888122368|Virgin America|         positive|2015-02-24 11:15:59 -0800|@VirginAmerica plus you've added commercials to the experience...|
+|570301083672813571|Virgin America|          neutral|2015-02-24 11:15:48 -0800|@VirginAmerica I didn't today... Must mean I need to take anot...|
+|570301031407624196|Virgin America|         negative|2015-02-24 11:15:36 -0800|@VirginAmerica it's really aggressive to blast obnoxious "ente...|
+|570300817074462722|Virgin America|         negative|2015-02-24 11:14:45 -0800|          @VirginAmerica and it's a really big bad thing about it|
++------------------+--------------+-----------------+-------------------------+-----------------------------------------------------------------+
+only showing top 5 rows
+
+
+--- Task 2: Running PySpark Data Cleaning & NLP Preprocessing ---
+Record counts: raw=14640 -> exact_dedup=14604 -> id_dedup=14485 -> non_empty=14485 -> final_cleaned=14485
+Sample cleaned records (original text preserved alongside cleaned_text & tokens):
++------------------+-------+------------------+----------+---------------------------------------------+---------------------------------------------+---------------------------------------------+
+|          tweet_id|airline|sentiment_category|tweet_date|                                original_text|                                 cleaned_text|                              filtered_tokens|
++------------------+-------+------------------+----------+---------------------------------------------+---------------------------------------------+---------------------------------------------+
+|567588278875213824|  Delta|           Neutral|2015-02-17|@JetBlue's new CEO seeks the right balance...|s new ceo seeks the right balance to pleas...|[new, ceo, seeks, right, balance, please, ...|
+|567623209026334720| United|          Negative|2015-02-17|Wanted to get my bag benefit, but instead ...|wanted to get my bag benefit but instead g...|[wanted, get, bag, benefit, instead, get, ...|
+|567627253991735296| United|          Negative|2015-02-17|@united please see a flight attendant for ...|please see a flight attendant for what why...|[please, see, flight, attendant, isn, enou...|
+|567667301067915264|  Delta|           Neutral|2015-02-17|@JetBlue CEO weighs profits, flyers - @Chr...|       ceo weighs profits flyers registration| [ceo, weighs, profits, flyers, registration]|
+|567686845903826947| United|           Neutral|2015-02-17|@united clicked on the link and got this? ...|    clicked on the link and got this confused|               [clicked, link, got, confused]|
++------------------+-------+------------------+----------+---------------------------------------------+---------------------------------------------+---------------------------------------------+
+only showing top 5 rows
+
+
+--- Tasks 3 & 4: Running Ground-Truth Sentiment & 5 Analytical Operations ---
+
+[Analysis 1] Overall Sentiment Distribution:
++------------------+-----------+----------+
+|sentiment_category|tweet_count|percentage|
++------------------+-----------+----------+
+|Negative          |9084       |62.71     |
+|Neutral           |3068       |21.18     |
+|Positive          |2333       |16.11     |
++------------------+-----------+----------+
+
+[Analysis 2] Airline-Wise Sentiment Comparison:
++--------------+------------------+-----------+--------------+-------------+---------------------+
+|airline       |sentiment_category|tweet_count|avg_confidence|airline_total|percentage_of_airline|
++--------------+------------------+-----------+--------------+-------------+---------------------+
+|United        |Negative          |2633       |0.9334        |3822         |68.89                |
+|United        |Neutral           |697        |0.8098        |3822         |18.24                |
+|United        |Positive          |492        |0.856         |3822         |12.87                |
+|US Airways    |Negative          |2263       |0.9457        |2913         |77.69                |
+|US Airways    |Neutral           |381        |0.8219        |2913         |13.08                |
+|US Airways    |Positive          |269        |0.8597        |2913         |9.23                 |
+|American      |Negative          |1866       |0.9481        |2604         |71.66                |
+|American      |Neutral           |432        |0.833         |2604         |16.59                |
+|American      |Positive          |306        |0.8904        |2604         |11.75                |
+|Southwest     |Negative          |1186       |0.9205        |2420         |49.01                |
+|Southwest     |Neutral           |664        |0.8261        |2420         |27.44                |
+|Southwest     |Positive          |570        |0.8861        |2420         |23.55                |
+|Delta         |Negative          |955        |0.9022        |2222         |42.98                |
+|Delta         |Neutral           |723        |0.8293        |2222         |32.54                |
+|Delta         |Positive          |544        |0.8671        |2222         |24.48                |
+|Virgin America|Negative          |181        |0.9017        |504          |35.91                |
+|Virgin America|Neutral           |171        |0.8384        |504          |33.93                |
+|Virgin America|Positive          |152        |0.888         |504          |30.16                |
++--------------+------------------+-----------+--------------+-------------+---------------------+
+
+[Analysis 3a] Top Overall Frequently Used Words:
++---------+---------+
+|word     |frequency|
++---------+---------+
+|flight   |3906     |
+|get      |1334     |
+|thanks   |1063     |
+|cancelled|1043     |
+|service  |959      |
+|help     |864      |
+|time     |786      |
+|customer |750      |
+|us       |698      |
+|hours    |676      |
+|flights  |644      |
+|hold     |638      |
+|plane    |635      |
+|thank    |601      |
+|still    |581      |
+|one      |569      |
+|please   |565      |
+|need     |552      |
+|delayed  |538      |
+|back     |521      |
++---------+---------+
+only showing top 20 rows
+
+[Analysis 3b] Top Words by Sentiment:
++---------+------------------+---------+
+|word     |sentiment_category|frequency|
++---------+------------------+---------+
+|flight   |Negative          |2921     |
+|get      |Negative          |985      |
+|cancelled|Negative          |909      |
+|service  |Negative          |744      |
+|hours    |Negative          |651      |
+|help     |Negative          |612      |
+|hold     |Negative          |608      |
+|customer |Negative          |607      |
+|flight   |Neutral           |605      |
+|thanks   |Positive          |600      |
+|time     |Negative          |594      |
+|plane    |Negative          |530      |
+|delayed  |Negative          |501      |
+|us       |Negative          |499      |
+|still    |Negative          |490      |
+|call     |Negative          |459      |
+|hour     |Negative          |454      |
+|thank    |Positive          |452      |
+|flightled|Negative          |441      |
+|one      |Negative          |440      |
++---------+------------------+---------+
+only showing top 20 rows
+[Stage 126:>                                                        (0 + 4) / 4]                                                                                
+[Analysis 4] Negative Sentiment & Common Complaints:
++---------------------------+---------------+---------------------+----------------------+
+|negativereason             |complaint_count|avg_reason_confidence|percentage_of_negative|
++---------------------------+---------------+---------------------+----------------------+
+|Customer Service Issue     |2882           |0.7803               |31.73                 |
+|Late Flight                |1653           |0.7688               |18.2                  |
+|Can't Tell                 |1180           |0.6305               |12.99                 |
+|Cancelled Flight           |832            |0.784                |9.16                  |
+|Lost Luggage               |718            |0.8129               |7.9                   |
+|Bad Flight                 |573            |0.633                |6.31                  |
+|Flight Booking Problems    |521            |0.6076               |5.74                  |
+|Flight Attendant Complaints|475            |0.6568               |5.23                  |
+|longlines                  |176            |0.5953               |1.94                  |
+|Damaged Luggage            |74             |0.7334               |0.81                  |
++---------------------------+---------------+---------------------+----------------------+
+
+[Analysis 5] Sentiment Trends Over Time (Daily):
++----------+------------------+-----------+-----------+----------------+
+|tweet_date|sentiment_category|tweet_count|daily_total|daily_percentage|
++----------+------------------+-----------+-----------+----------------+
+|2015-02-17|Negative          |552        |953        |57.92           |
+|2015-02-17|Neutral           |220        |953        |23.08           |
+|2015-02-17|Positive          |181        |953        |18.99           |
+|2015-02-18|Negative          |827        |1416       |58.4            |
+|2015-02-18|Neutral           |304        |1416       |21.47           |
+|2015-02-18|Positive          |285        |1416       |20.13           |
+|2015-02-19|Negative          |666        |1298       |51.31           |
+|2015-02-19|Neutral           |346        |1298       |26.66           |
+|2015-02-19|Positive          |286        |1298       |22.03           |
+|2015-02-20|Negative          |849        |1512       |56.15           |
+|2015-02-20|Neutral           |383        |1512       |25.33           |
+|2015-02-20|Positive          |280        |1512       |18.52           |
+|2015-02-21|Negative          |901        |1418       |63.54           |
+|2015-02-21|Neutral           |272        |1418       |19.18           |
+|2015-02-21|Positive          |245        |1418       |17.28           |
+|2015-02-22|Negative          |1741       |2388       |72.91           |
+|2015-02-22|Neutral           |367        |2388       |15.37           |
+|2015-02-22|Positive          |280        |2388       |11.73           |
+|2015-02-23|Negative          |2342       |3511       |66.7            |
+|2015-02-23|Neutral           |711        |3511       |20.25           |
+|2015-02-23|Positive          |458        |3511       |13.04           |
+|2015-02-24|Negative          |1206       |1989       |60.63           |
+|2015-02-24|Neutral           |465        |1989       |23.38           |
+|2015-02-24|Positive          |318        |1989       |15.99           |
++----------+------------------+-----------+-----------+----------------+
+
+
+--- Task 5: Saving Cleaned Dataset & Analytical Results to HDFS ---
+Saved cleaned dataset (Parquet) -> hdfs://localhost:9000/social_media_sentiment/processed/cleaned_tweets.parquet
+Saved all analytical Parquet outputs to hdfs://localhost:9000/social_media_sentiment/output and CSV summaries to /mnt/c/Users/prasa/Desktop/New folder (3)/airline_sentiment_analysis/data/processed
+
+--- Task 6: Validation Checks ---
+{
+  "cleaning_stats": {
+    "raw_count": 14640,
+    "after_exact_dedup_count": 14604,
+    "after_id_dedup_count": 14485,
+    "after_empty_filter_count": 14485,
+    "final_cleaned_count": 14485
+  },
+  "sentiment_summary_total": 14485,
+  "total_matches_cleaned": true,
+  "missing_values_after_cleaning": {
+    "tweet_id": 0,
+    "airline": 0,
+    "sentiment_category": 0,
+    "original_text": 0,
+    "cleaned_text": 0,
+    "negativereason": 0,
+    "tweet_date": 0,
+    "tweet_time": 0,
+    "filtered_tokens": 0
+  },
+  "zero_nulls_in_required_columns": true,
+  "percentage_checks": {
+    "overall_percentage_sum": 100.0,
+    "overall_valid": true,
+    "negative_reason_percentage_sum": 100.01,
+    "negative_reason_valid": true,
+    "airline_percentage_sums": {
+      "Southwest": 100.0,
+      "United": 100.0,
+      "Virgin America": 100.0,
+      "US Airways": 100.0,
+      "Delta": 100.0,
+      "American": 100.0
+    },
+    "all_airlines_valid": true
+  },
+  "independent_sample_check": {
+    "sample_airline": "Virgin America",
+    "sample_row_count": 504,
+    "spark_counts": {
+      "Positive": 152,
+      "Neutral": 171,
+      "Negative": 181
+    },
+    "pandas_counts": {
+      "Negative": 181,
+      "Neutral": 171,
+      "Positive": 152
+    },
+    "exact_match": true
+  },
+  "all_validations_passed": true
+}
+
+SUCCESS: Phase 3 PySpark pipeline and all validations passed!
+
+=== [7-8/8] Running full pytest suite (unit + live HDFS integration + Streamlit AppTest) ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/prasanna/venv_airline/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/prasa/Desktop/New folder (3)/airline_sentiment_analysis
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/integration/test_e2e_pipeline.py::test_hdfs_directories_and_pyspark_outputs_exist PASSED [ 10%]
+tests/integration/test_e2e_pipeline.py::test_local_spark_exports_and_validation_report_present PASSED [ 20%]
+tests/unit/test_dashboard.py::test_load_dashboard_data_missing_directory_raises PASSED [ 30%]
+tests/unit/test_dashboard.py::test_load_dashboard_data_missing_files_raises PASSED [ 40%]
+tests/unit/test_dashboard.py::test_kpis_filters_charts_and_insights_on_real_pyspark_outputs PASSED [ 50%]
+tests/unit/test_dashboard.py::test_streamlit_apptest_renders_kpis_and_interactive_filters PASSED [ 60%]
+tests/unit/test_inspect_dataset.py::test_inspect_dataset_reports_counts_and_does_not_modify_file PASSED [ 70%]
+tests/unit/test_inspect_dataset.py::test_inspect_dataset_raises_on_missing_file PASSED [ 80%]
+tests/unit/test_phase3_spark.py::test_cleaning_and_analytics_pipeline PASSED [ 90%]
+tests/unit/test_phase3_spark.py::test_read_tweets_csv_error_handling PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_phase3_spark.py::test_cleaning_and_analytics_pipeline
+tests/unit/test_phase3_spark.py::test_cleaning_and_analytics_pipeline
+  /home/prasanna/venv_airline/lib/python3.12/site-packages/pyspark/sql/pandas/utils.py:37: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.
+    if LooseVersion(pandas.__version__) < LooseVersion(minimum_pandas_version):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 10 passed, 2 warnings in 29.47s ========================
+
+=== [8b/8] Probing live Streamlit server on port 8501 ===
+Streamlit health: body=ok HTTP=200
+
+=== Stopping Hadoop HDFS services cleanly ===
+Stopping Hadoop HDFS daemons...
+Stopping namenodes on [localhost]
+Stopping datanodes
+Stopping secondary namenodes [PrasannaIndi]
+Remaining JVM processes (jps):
+4143 Jps
+
+ALL 8 END-TO-END PROJECT WORKFLOW CHECKS PASSED!

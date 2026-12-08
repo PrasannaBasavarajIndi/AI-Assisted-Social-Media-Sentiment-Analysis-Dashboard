@@ -1,0 +1,134 @@
+tweet_date,airline,sentiment_category,tweet_count,avg_confidence
+2015-02-17,Delta,Negative,51,0.9423
+2015-02-17,Delta,Neutral,63,0.8006
+2015-02-17,Delta,Positive,47,0.8776
+2015-02-17,Southwest,Negative,162,0.9187
+2015-02-17,Southwest,Neutral,69,0.815
+2015-02-17,Southwest,Positive,56,0.8789
+2015-02-17,US Airways,Negative,156,0.9527
+2015-02-17,US Airways,Neutral,22,0.8484
+2015-02-17,US Airways,Positive,33,0.8202
+2015-02-17,United,Negative,173,0.942
+2015-02-17,United,Neutral,50,0.8103
+2015-02-17,United,Positive,29,0.8491
+2015-02-17,Virgin America,Negative,10,0.8345
+2015-02-17,Virgin America,Neutral,16,0.8109
+2015-02-17,Virgin America,Positive,16,0.8997
+2015-02-18,Delta,Negative,127,0.9227
+2015-02-18,Delta,Neutral,84,0.837
+2015-02-18,Delta,Positive,78,0.893
+2015-02-18,Southwest,Negative,143,0.887
+2015-02-18,Southwest,Neutral,96,0.85
+2015-02-18,Southwest,Positive,90,0.8785
+2015-02-18,US Airways,Negative,259,0.9324
+2015-02-18,US Airways,Neutral,29,0.7929
+2015-02-18,US Airways,Positive,44,0.8715
+2015-02-18,United,Negative,281,0.9284
+2015-02-18,United,Neutral,74,0.8051
+2015-02-18,United,Positive,53,0.8518
+2015-02-18,Virgin America,Negative,17,0.8856
+2015-02-18,Virgin America,Neutral,21,0.7888
+2015-02-18,Virgin America,Positive,20,0.8837
+2015-02-19,American,Negative,1,0.924
+2015-02-19,American,Positive,1,0.6242
+2015-02-19,Delta,Negative,127,0.8926
+2015-02-19,Delta,Neutral,68,0.8175
+2015-02-19,Delta,Positive,74,0.8675
+2015-02-19,Southwest,Negative,103,0.8887
+2015-02-19,Southwest,Neutral,102,0.8043
+2015-02-19,Southwest,Positive,86,0.9115
+2015-02-19,US Airways,Negative,189,0.9366
+2015-02-19,US Airways,Neutral,58,0.7835
+2015-02-19,US Airways,Positive,34,0.8357
+2015-02-19,United,Negative,224,0.9125
+2015-02-19,United,Neutral,97,0.8332
+2015-02-19,United,Positive,71,0.8628
+2015-02-19,Virgin America,Negative,22,0.8335
+2015-02-19,Virgin America,Neutral,21,0.8627
+2015-02-19,Virgin America,Positive,20,0.8679
+2015-02-20,American,Negative,1,1.0
+2015-02-20,Delta,Negative,108,0.9101
+2015-02-20,Delta,Neutral,97,0.844
+2015-02-20,Delta,Positive,78,0.8706
+2015-02-20,Southwest,Negative,139,0.9223
+2015-02-20,Southwest,Neutral,98,0.8452
+2015-02-20,Southwest,Positive,73,0.8916
+2015-02-20,US Airways,Negative,234,0.9472
+2015-02-20,US Airways,Neutral,50,0.8323
+2015-02-20,US Airways,Positive,34,0.9406
+2015-02-20,United,Negative,347,0.935
+2015-02-20,United,Neutral,104,0.8122
+2015-02-20,United,Positive,78,0.8939
+2015-02-20,Virgin America,Negative,20,0.9479
+2015-02-20,Virgin America,Neutral,34,0.8429
+2015-02-20,Virgin America,Positive,17,0.9036
+2015-02-21,American,Negative,1,1.0
+2015-02-21,Delta,Negative,91,0.9168
+2015-02-21,Delta,Neutral,78,0.8416
+2015-02-21,Delta,Positive,55,0.8793
+2015-02-21,Southwest,Negative,219,0.9393
+2015-02-21,Southwest,Neutral,77,0.8252
+2015-02-21,Southwest,Positive,64,0.9273
+2015-02-21,US Airways,Negative,224,0.9541
+2015-02-21,US Airways,Neutral,31,0.8036
+2015-02-21,US Airways,Positive,26,0.8468
+2015-02-21,United,Negative,333,0.927
+2015-02-21,United,Neutral,72,0.8116
+2015-02-21,United,Positive,72,0.8412
+2015-02-21,Virgin America,Negative,33,0.8601
+2015-02-21,Virgin America,Neutral,14,0.9032
+2015-02-21,Virgin America,Positive,28,0.8959
+2015-02-22,American,Negative,313,0.9523
+2015-02-22,American,Neutral,46,0.8197
+2015-02-22,American,Positive,41,0.8713
+2015-02-22,Delta,Negative,221,0.9058
+2015-02-22,Delta,Neutral,82,0.8326
+2015-02-22,Delta,Positive,83,0.873
+2015-02-22,Southwest,Negative,143,0.9443
+2015-02-22,Southwest,Neutral,52,0.8095
+2015-02-22,Southwest,Positive,53,0.8816
+2015-02-22,US Airways,Negative,536,0.957
+2015-02-22,US Airways,Neutral,58,0.8276
+2015-02-22,US Airways,Positive,28,0.8506
+2015-02-22,United,Negative,494,0.9449
+2015-02-22,United,Neutral,109,0.8147
+2015-02-22,United,Positive,63,0.8183
+2015-02-22,Virgin America,Negative,34,0.9321
+2015-02-22,Virgin America,Neutral,20,0.8371
+2015-02-22,Virgin America,Positive,12,0.8948
+2015-02-23,American,Negative,1067,0.951
+2015-02-23,American,Neutral,214,0.8188
+2015-02-23,American,Positive,144,0.8892
+2015-02-23,Delta,Negative,160,0.8664
+2015-02-23,Delta,Neutral,181,0.8172
+2015-02-23,Delta,Positive,83,0.8449
+2015-02-23,Southwest,Negative,151,0.9214
+2015-02-23,Southwest,Neutral,107,0.8346
+2015-02-23,Southwest,Positive,94,0.849
+2015-02-23,US Airways,Negative,431,0.9467
+2015-02-23,US Airways,Neutral,76,0.8352
+2015-02-23,US Airways,Positive,46,0.893
+2015-02-23,United,Negative,503,0.943
+2015-02-23,United,Neutral,103,0.8034
+2015-02-23,United,Positive,71,0.8489
+2015-02-23,Virgin America,Negative,30,0.9473
+2015-02-23,Virgin America,Neutral,30,0.8576
+2015-02-23,Virgin America,Positive,20,0.8687
+2015-02-24,American,Negative,483,0.9387
+2015-02-24,American,Neutral,172,0.8542
+2015-02-24,American,Positive,120,0.9005
+2015-02-24,Delta,Negative,70,0.8925
+2015-02-24,Delta,Neutral,70,0.8502
+2015-02-24,Delta,Positive,46,0.821
+2015-02-24,Southwest,Negative,126,0.9245
+2015-02-24,Southwest,Neutral,63,0.8079
+2015-02-24,Southwest,Positive,54,0.8786
+2015-02-24,US Airways,Negative,234,0.9261
+2015-02-24,US Airways,Neutral,57,0.8429
+2015-02-24,US Airways,Positive,24,0.7724
+2015-02-24,United,Negative,278,0.9177
+2015-02-24,United,Neutral,88,0.7843
+2015-02-24,United,Positive,55,0.873
+2015-02-24,Virgin America,Negative,15,0.9349
+2015-02-24,Virgin America,Neutral,15,0.7955
+2015-02-24,Virgin America,Positive,19,0.8941

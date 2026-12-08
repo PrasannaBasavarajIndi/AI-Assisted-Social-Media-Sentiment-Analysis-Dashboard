@@ -1,0 +1,24 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Ignore redundant retrieved HDFS copy (keep data/raw/Tweets.csv & data/processed/ summaries)
+data/samples/*.csv
+data/raw/*.parquet
+
+# Spark & Hadoop runtime artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# Local environment secrets/overrides
+.env
+
+# IDE files
+.vscode/
+.idea/

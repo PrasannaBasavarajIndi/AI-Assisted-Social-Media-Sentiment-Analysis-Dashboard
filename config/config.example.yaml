@@ -1,0 +1,18 @@
+# Example configuration template (copy to config.yaml and adjust if needed)
+
+hdfs:
+  default_fs: "hdfs://localhost:9000"
+  raw_csv_path: "/social_media_sentiment/raw/Tweets.csv"
+  processed_dir: "/social_media_sentiment/processed"
+  output_dir: "/social_media_sentiment/output"
+
+local:
+  raw_csv_path: "data/raw/Tweets.csv"
+  processed_dir: "data/processed"
+  logs_dir: "logs"
+
+spark:
+  app_name: "AirlineSentimentAnalysis"
+  master: "local[*]"
+  shuffle_partitions: 4
+  timezone: "UTC"

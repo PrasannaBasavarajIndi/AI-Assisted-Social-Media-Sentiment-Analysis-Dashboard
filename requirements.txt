@@ -1,0 +1,27 @@
+# Core Big Data & Distributed Processing
+# Pin PySpark to match Apache Spark 3.5.3 (setuptools provides distutils on Python 3.12)
+pyspark==3.5.3
+setuptools>=69.0.0
+pyarrow>=14.0.0,<20.0.0
+
+# Data Manipulation & Numerical Computing
+pandas>=2.1.0,<2.4.0
+numpy>=1.26.0,<2.4.0
+
+# AI-Assisted NLP & Machine Learning
+nltk>=3.8.1
+vaderSentiment>=3.3.2
+scikit-learn>=1.4.0
+transformers>=4.40.0
+torch>=2.2.0
+
+# Interactive Visualization & Dashboard
+plotly>=5.20.0
+streamlit>=1.35.0
+
+# Configuration & Utilities
+pyyaml>=6.0.1
+tqdm>=4.66.0
+
+# Testing & Code Quality
+pytest>=8.0.0

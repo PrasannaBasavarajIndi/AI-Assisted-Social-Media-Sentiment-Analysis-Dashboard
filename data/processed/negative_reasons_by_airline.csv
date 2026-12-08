@@ -1,0 +1,61 @@
+airline,negativereason,complaint_count
+American,Customer Service Issue,740
+American,Late Flight,237
+American,Cancelled Flight,231
+American,Can't Tell,188
+American,Lost Luggage,143
+American,Flight Booking Problems,122
+American,Flight Attendant Complaints,81
+American,Bad Flight,80
+American,longlines,32
+American,Damaged Luggage,12
+Delta,Late Flight,269
+Delta,Customer Service Issue,199
+Delta,Can't Tell,186
+Delta,Bad Flight,64
+Delta,Flight Attendant Complaints,60
+Delta,Lost Luggage,57
+Delta,Cancelled Flight,51
+Delta,Flight Booking Problems,44
+Delta,longlines,14
+Delta,Damaged Luggage,11
+Southwest,Customer Service Issue,391
+Southwest,Cancelled Flight,162
+Southwest,Can't Tell,159
+Southwest,Late Flight,152
+Southwest,Lost Luggage,90
+Southwest,Bad Flight,90
+Southwest,Flight Booking Problems,61
+Southwest,Flight Attendant Complaints,38
+Southwest,longlines,29
+Southwest,Damaged Luggage,14
+US Airways,Customer Service Issue,811
+US Airways,Late Flight,453
+US Airways,Can't Tell,246
+US Airways,Cancelled Flight,189
+US Airways,Lost Luggage,154
+US Airways,Flight Attendant Complaints,123
+US Airways,Flight Booking Problems,122
+US Airways,Bad Flight,104
+US Airways,longlines,50
+US Airways,Damaged Luggage,11
+United,Customer Service Issue,681
+United,Late Flight,525
+United,Can't Tell,379
+United,Lost Luggage,269
+United,Bad Flight,216
+United,Cancelled Flight,181
+United,Flight Attendant Complaints,168
+United,Flight Booking Problems,144
+United,longlines,48
+United,Damaged Luggage,22
+Virgin America,Customer Service Issue,60
+Virgin America,Flight Booking Problems,28
+Virgin America,Can't Tell,22
+Virgin America,Bad Flight,19
+Virgin America,Cancelled Flight,18
+Virgin America,Late Flight,17
+Virgin America,Flight Attendant Complaints,5
+Virgin America,Lost Luggage,5
+Virgin America,Damaged Luggage,4
+Virgin America,longlines,3

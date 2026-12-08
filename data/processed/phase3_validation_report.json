@@ -1,0 +1,54 @@
+{
+  "cleaning_stats": {
+    "raw_count": 14640,
+    "after_exact_dedup_count": 14604,
+    "after_id_dedup_count": 14485,
+    "after_empty_filter_count": 14485,
+    "final_cleaned_count": 14485
+  },
+  "sentiment_summary_total": 14485,
+  "total_matches_cleaned": true,
+  "missing_values_after_cleaning": {
+    "tweet_id": 0,
+    "airline": 0,
+    "sentiment_category": 0,
+    "original_text": 0,
+    "cleaned_text": 0,
+    "negativereason": 0,
+    "tweet_date": 0,
+    "tweet_time": 0,
+    "filtered_tokens": 0
+  },
+  "zero_nulls_in_required_columns": true,
+  "percentage_checks": {
+    "overall_percentage_sum": 100.0,
+    "overall_valid": true,
+    "negative_reason_percentage_sum": 100.01,
+    "negative_reason_valid": true,
+    "airline_percentage_sums": {
+      "Southwest": 100.0,
+      "United": 100.0,
+      "Virgin America": 100.0,
+      "US Airways": 100.0,
+      "Delta": 100.0,
+      "American": 100.0
+    },
+    "all_airlines_valid": true
+  },
+  "independent_sample_check": {
+    "sample_airline": "Virgin America",
+    "sample_row_count": 504,
+    "spark_counts": {
+      "Positive": 152,
+      "Neutral": 171,
+      "Negative": 181
+    },
+    "pandas_counts": {
+      "Negative": 181,
+      "Neutral": 171,
+      "Positive": 152
+    },
+    "exact_match": true
+  },
+  "all_validations_passed": true
+}

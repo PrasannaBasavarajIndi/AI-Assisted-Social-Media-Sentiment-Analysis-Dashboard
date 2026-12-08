@@ -1,0 +1,19 @@
+airline,sentiment_category,tweet_count,avg_confidence,airline_total,percentage_of_airline
+United,Negative,2633,0.9334,3822,68.89
+United,Neutral,697,0.8098,3822,18.24
+United,Positive,492,0.856,3822,12.87
+US Airways,Negative,2263,0.9457,2913,77.69
+US Airways,Neutral,381,0.8219,2913,13.08
+US Airways,Positive,269,0.8597,2913,9.23
+American,Negative,1866,0.9481,2604,71.66
+American,Neutral,432,0.833,2604,16.59
+American,Positive,306,0.8904,2604,11.75
+Southwest,Negative,1186,0.9205,2420,49.01
+Southwest,Neutral,664,0.8261,2420,27.44
+Southwest,Positive,570,0.8861,2420,23.55
+Delta,Negative,955,0.9022,2222,42.98
+Delta,Neutral,723,0.8293,2222,32.54
+Delta,Positive,544,0.8671,2222,24.48
+Virgin America,Negative,181,0.9017,504,35.91
+Virgin America,Neutral,171,0.8384,504,33.93
+Virgin America,Positive,152,0.888,504,30.16

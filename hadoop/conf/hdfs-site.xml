@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+  hdfs-site.xml: HDFS daemon configuration for single-node pseudo-distributed mode.
+  Uses replication factor 1 (single DataNode) and persistent NameNode/DataNode storage paths.
+-->
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>1</value>
+        <description>Single-node replication factor (1 copy per block).</description>
+    </property>
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>file:///var/lib/hadoop/dfs/namenode</value>
+        <description>Local directory storing HDFS NameNode metadata (fsimage and edits).</description>
+    </property>
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>file:///var/lib/hadoop/dfs/datanode</value>
+        <description>Local directory storing HDFS DataNode data blocks.</description>
+    </property>
+    <property>
+        <name>dfs.namenode.http-address</name>
+        <value>localhost:9870</value>
+        <description>HDFS NameNode Web UI address.</description>
+    </property>
+</configuration>

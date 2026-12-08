@@ -1,0 +1,35 @@
+your 131072x1 screen size is bogus. expect trouble
+26/12/08 07:22:44 WARN Utils: Your hostname, PrasannaIndi resolves to a loopback address: 127.0.1.1; using 10.255.255.254 instead (on interface lo)
+26/12/08 07:22:44 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/08 07:22:45 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 1) / 1]                                                                                [Stage 34:>                                                         (0 + 4) / 4]                                                                                [Stage 217:>                                                        (0 + 4) / 4]                                                                                [Stage 222:======================================>                  (2 + 1) / 3]                                                                                [Stage 248:==========================================>              (3 + 1) / 4]                                                                                {
+  "mode": "optimized",
+  "timings_sec": {
+    "read_setup_sec": 5.505,
+    "cleaning_and_cache_sec": 8.171,
+    "analytics_sec": 6.148,
+    "hdfs_save_sec": 6.794,
+    "validation_sec": 1.874,
+    "total_sec": 28.493
+  },
+  "cleaning_stats": {
+    "raw_count": 14640,
+    "after_exact_dedup_count": 14604,
+    "after_id_dedup_count": 14485,
+    "after_empty_filter_count": 14485,
+    "final_cleaned_count": 14485
+  },
+  "all_validations_passed": true,
+  "output_hashes": {
+    "sentiment_summary": "40224df3c5e4065124d8acbe3e04a9fb0146222589f26f3a90cc656efed9bf80",
+    "airline_sentiment": "7f81c001cdcfc5e61eae6f680f0ae7b0ca2cda6be975296ec7094e81ca5f5429",
+    "word_frequency_by_sentiment": "e328005790900ef5d59b0ab300e14980b211a2fea3215f3027846c7b887cfca9",
+    "word_frequency_overall": "5deb4ad9bee9d28890895f7cab55ad79edfe0de3499c6c91e5a0c1c3684c4dbd",
+    "negative_reasons": "38df5944d45540aef8f0cb718c3dbe90edf3909fae38fb52e5c1022b9e45058a",
+    "negative_reasons_by_airline": "08a879c941ef7ca0330fdea177a883cc518ba987f10b59e5be076cb73bd1074f",
+    "sentiment_trends": "0d3dc7e746af33bbc8da6935c6b4cf0206fdef7e7e551d1753078c7f07bf60d0"
+  }
+}
+HASH_EQUIVALENCE_VERIFIED=True (all 7 analytical output hashes identical)

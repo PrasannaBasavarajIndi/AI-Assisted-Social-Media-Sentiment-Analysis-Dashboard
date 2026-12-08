@@ -1,0 +1,11 @@
+negativereason,complaint_count,avg_reason_confidence,percentage_of_negative
+Customer Service Issue,2882,0.7803,31.73
+Late Flight,1653,0.7688,18.2
+Can't Tell,1180,0.6305,12.99
+Cancelled Flight,832,0.784,9.16
+Lost Luggage,718,0.8129,7.9
+Bad Flight,573,0.633,6.31
+Flight Booking Problems,521,0.6076,5.74
+Flight Attendant Complaints,475,0.6568,5.23
+longlines,176,0.5953,1.94
+Damaged Luggage,74,0.7334,0.81
